@@ -14,6 +14,11 @@ const withPWA = withPWAInit(
   } as Parameters<typeof withPWAInit>[0]
 );
 
-const nextConfig: NextConfig = {};
+const nextConfig: NextConfig = {
+  // PWA (next-pwa) adds a webpack config. In development, PWA is disabled so
+  // Turbopack can be used safely. The empty turbopack config silences the
+  // "webpack config but no turbopack config" error in Next.js 16.
+  turbopack: {},
+};
 
 export default withPWA(nextConfig);
